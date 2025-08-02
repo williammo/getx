@@ -23,11 +23,9 @@ class Wrapper extends StatelessWidget {
       translations: WrapperTranslations(),
       locale: WrapperTranslations.locale,
       getPages: namedRoutes,
-      home: namedRoutes == null
-          ? Scaffold(
-              body: child,
-            )
-          : null,
+      home: Scaffold(
+        body: child,
+      ),
     );
   }
 }
@@ -57,7 +55,7 @@ class WrapperNamed extends StatelessWidget {
 }
 
 class WrapperTranslations extends Translations {
-  static const fallbackLocale = Locale('en', 'US');
+  static Locale fallbackLocale = const Locale('en', 'US');
   static Locale? get locale => const Locale('en', 'US');
   @override
   Map<String, Map<String, String>> get keys => {
